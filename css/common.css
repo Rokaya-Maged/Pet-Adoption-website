@@ -159,3 +159,23 @@ button {
     max-width: var(--site-max);
     margin: 0 auto;
 }
+
+/* Registration validation messages */
+
+#signup-message {
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#signup-message:empty {
+    display: none;
+}
+
+#signup-message.error {
+    color: var(--color-error);
+}
+
+#signup-message.success {
+    color: var(--color-forest);
+}

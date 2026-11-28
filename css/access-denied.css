@@ -1,0 +1,61 @@
+/* style for access denied page */
+.access-denied-container {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.access-denied-container h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: var(--color-error);
+    font-weight: var(--font-bold);
+}
+
+.access-denied-container p {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    color: var(--color-secondary);
+}
+
+.access-denied-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.access-denied-btn {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 12px;
+    font-weight: var(--font-bold);
+    transition: 0.3s ease;
+    text-decoration: none;
+}
+
+.primary-btn {
+    background-color: var(--color-forest);
+    color: var(--color-white);
+    border: 1px solid var(--color-forest);
+}
+
+.primary-btn:hover {
+    background-color: var(--color-heading);
+    color: var(--color-white);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    color: var(--color-forest);
+    border: 1px solid var(--color-forest);
+}
+
+.secondary-btn:hover {
+    background-color: var(--color-forest);
+    color: var(--color-white);
+}

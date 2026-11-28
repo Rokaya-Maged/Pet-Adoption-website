@@ -62,15 +62,22 @@
                 </p>
             </div>
 
+            <form class="admin-signup-form" id="signup-form" data-role="shelterAdmin">
 
-            <form class="admin-signup-form" action="admin-dashboard.html" method="post">
+                <!-- fullname -->
+                <div class="signup-field">
+                    <label for="full-name">Full Name <span class="required">*</span></label>
+
+                    <input type="text" id="full-name" name="fullName" placeholder="Enter your full name" autocomplete="name" required>
+                </div>
 
                 <!-- Username -->
                 <div class="signup-field">
                     <label for="username">Username <span class="required">*</span></label>
 
                     <input type="text" id="username" name="username" placeholder="Choose a username" minlength="3"
-                        maxlength="30" autocomplete="username" required>
+                           maxlength="20" pattern="[A-Za-z0-9_]+"
+                           title="Letters, digits and underscores only." autocomplete="username" required>
                 </div>
 
 
@@ -83,12 +90,20 @@
                 </div>
 
 
+                <!-- Phone number -->
+                <div class="signup-field">
+                    <label for="phone">Phone Number <span class="required">*</span></label>
+
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" autocomplete="tel" required>
+                </div>
+
+
                 <!-- Shelter Name -->
                 <div class="signup-field">
                     <label for="shelter-name">Shelter <span class="required">*</span></label>
 
                     <input type="text" id="shelter-name" name="shelter_name" placeholder="Enter your shelter name"
-                        maxlength="100" required>
+                            minlength="2" maxlength="50" required>
                 </div>
 
 
@@ -96,11 +111,12 @@
                 <div class="signup-field">
                     <label for="password">Password <span class="required">*</span></label>
 
-                    <input type="password" id="password" name="password" placeholder="Create a password" minlength="8"
+                    <input type="password" id="password" name="password" placeholder="Create a password" minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}"
+                           title="Password must contain an uppercase letter, a lowercase letter and a number."
                         autocomplete="new-password" required>
 
                     <small>
-                        Password must contain at least 8 characters.
+                        Password must be at least 8 characters and include at least one uppercase letter, one lowercase letter, and one number.
                     </small>
                 </div>
 
@@ -126,6 +142,8 @@
                 </div>
 
 
+                <p id="signup-message" role="alert" aria-live="polite"></p>
+
                 <!-- Submit -->
                 <button type="submit" class="signup-submit">
                     Create Shelter Account
@@ -149,6 +167,8 @@
     <footer class="signup-footer">
         <p>© 2026 PawHaven. Every pet deserves a loving home.</p>
     </footer>
+
+    <script src="js/signup.js" defer></script>
 
 </body>
 

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your PawHaven account and start your pet adoption journey.">
+
+    <title>Create Account | PawHaven</title>
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/user.css">
+</head>
+
+<body class="signup-page">
+
+<main class="signup-layout">
+
+    <!-- Welcome Section -->
+    <section class="signup-visual" aria-label="Welcome to PawHaven">
+
+        <div class="visual-content">
+
+            <div class="paw-mark" aria-hidden="true">
+                <img src="images/icons/paw.svg" alt="" class="paw-icon">
+            </div>
+
+            <blockquote>
+                “The moment they choose you is the moment everything changes.”
+            </blockquote>
+
+            <p class="quote-credit">
+                PawHaven Adoption Team
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Registration Form -->
+    <section class="signup-panel">
+
+        <div class="signup-content">
+
+            <a href="index.html" class="brand" aria-label="PawHaven home">
+
+                <span class="brand-icon" aria-hidden="true">
+                    <img src="images/icons/paw.svg" alt="" class="paw-icon">
+                </span>
+
+                <span>PawHaven</span>
+
+            </a>
+
+            <div class="signup-heading">
+
+                <h1>Create your account</h1>
+
+                <p>
+                    Join PawHaven and take the first step towards finding your new best friend.
+                </p>
+
+            </div>
+
+            <form class="signup-form" id="signup-form">
+
+                <!-- Full Name -->
+                <div class="form-group">
+
+                    <label for="full-name">
+                        Full Name <span aria-hidden="true">*</span>
+                    </label>
+
+                    <input
+                            type="text"
+                            id="full-name"
+                            name="fullName"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                    >
+
+                </div>
+
+                <!-- Username -->
+                <div class="form-group">
+
+                    <label for="username">
+                        Username <span aria-hidden="true">*</span>
+                    </label>
+
+                    <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Choose a username"
+                            minlength="3"
+                            maxlength="20"
+                            pattern="[A-Za-z0-9_]+"
+                            title="Username must be 3-20 characters and contain only letters, numbers, and underscores."
+                            autocomplete="username"
+                            required
+                    >
+
+                    <small class="field-hint">
+                        3–20 characters. Letters, numbers and underscores only.
+                    </small>
+
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address <span aria-hidden="true">*</span>
+                    </label>
+
+                    <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="example@email.com"
+                            autocomplete="email"
+                            required
+                    >
+
+                </div>
+
+                <!-- Phone -->
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone Number <span aria-hidden="true">*</span>
+                    </label>
+
+                    <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter your phone number"
+                            autocomplete="tel"
+                            required
+                    >
+
+                </div>
+
+
+
+                <!-- Account Type -->
+                <div class="form-group">
+
+                    <label class="account-type-label">
+                        Account Type <span aria-hidden="true">*</span>
+                    </label>
+
+                    <div class="account-type-options">
+
+                        <label class="account-type-card">
+
+                            <input
+                                    type="radio"
+                                    name="role"
+                                    value="user"
+                                    required
+                            >
+
+                            <span class="account-type-content">
+                <span class="account-type-icon">🐾</span>
+                <span class="account-type-title">Pet Adopter</span>
+                <span class="account-type-description">
+                    Find your perfect furry companion.
+                </span>
+            </span>
+
+                        </label>
+
+                        <label class="account-type-card">
+
+                            <input
+                                    type="radio"
+                                    name="role"
+                                    value="shelterAdmin"
+                                    required
+                            >
+
+                            <span class="account-type-content">
+                <span class="account-type-icon">🏡</span>
+                <span class="account-type-title">Shelter Admin</span>
+                <span class="account-type-description">
+                    Manage your shelter and pets.
+                </span>
+            </span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <!-- Shelter Name -->
+                <div class="form-group" id="shelter-group" hidden>
+
+                    <label for="shelter-name">
+                        Shelter Name <span aria-hidden="true">*</span>
+                    </label>
+
+                    <input
+                            type="text"
+                            id="shelter-name"
+                            name="shelterName"
+                            placeholder="Enter your shelter name"
+                            minlength="2"
+                            maxlength="50"
+                    >
+
+                </div>
+
+
+                <!-- Password -->
+                <div class="form-group">
+
+                    <label for="password">
+                        Password <span aria-hidden="true">*</span>
+                    </label>
+
+                    <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}"
+                            title="Password must be at least 8 characters and include at least one uppercase letter, one lowercase letter, and one number."
+                            required
+                    >
+
+                    <small class="field-hint">
+                        Password must be at least 8 characters and include at least one uppercase letter, one lowercase letter, and one number.
+                    </small>
+
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="form-group">
+
+                    <label for="confirm-password">
+                        Confirm Password <span aria-hidden="true">*</span>
+                    </label>
+
+                    <input
+                            type="password"
+                            id="confirm-password"
+                            name="confirmPassword"
+                            placeholder="Enter your password again"
+                            autocomplete="new-password"
+                            required
+                    >
+
+                </div>
+
+                <p id="signup-message" role="alert" aria-live="polite"></p>
+
+                <button type="submit" class="submit-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="signin-text">
+                Already have an account?
+                <a href="login.html">Sign in</a>
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="js/signup.js" defer></script>
+
+</body>
+</html>

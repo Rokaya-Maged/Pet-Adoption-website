@@ -21,12 +21,7 @@
                 <span class="brand-mark"><img src="images/icons/paw.svg" alt=""></span>
                 <span>PawHaven</span>
             </a>
-            <nav class="guest-nav" aria-label="Guest navigation">
-                <a href="admin-dashboard.html">Dashboard</a>
-                <a href="admin-pets.html" aria-current="page">Manage Pets</a>
-                <a href="manage-applications.html">Manage Applications</a>
-                <a class="signup-link" href="login.html">Logout</a>
-            </nav>
+            <nav class="guest-nav" aria-label="Main navigation"></nav>
         </div>
     </header>
     <main class="pet-form-page">
@@ -130,6 +125,11 @@
             </form>
         </div>
     </main>
+
+    <script src="js/auth.js"></script>
+    <script>requireRole("shelterAdmin");</script>
+    <script src="js/navbar.js"></script>
+
 </body>
 
 </html>
