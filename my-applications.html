@@ -7,6 +7,7 @@
     <title>PawHaven | My Applications</title>
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/account.css">
+    <script src="js/my-applications.js" defer></script>
 </head>
 
 <body>
@@ -32,7 +33,7 @@
         </div>
     </header>
     <!-- Main Content -->
-    <main class="application-page">
+    <main class="application-page" id="applications-page-content" hidden>
 
         <!-- Page Introduction -->
         <section class="page-intro">
@@ -52,108 +53,26 @@
 
                 <!-- Table Header -->
                 <thead>
-
-                    <!-- First Row -->
                     <tr>
-
                         <th>Pet Name</th>
                         <th>Application ID</th>
                         <th>Application Date</th>
                         <th>Status</th>
+                        <th>Shelter Message</th>
                         <th></th>
-
                     </tr>
-
                 </thead>
 
                 <!-- Table Content -->
-                <tbody>
-                    <tr>
-
-                        <!-- Pet Image -->
-                        <td>
-                            <div class="pet-info">
-                                <img src="images/pets/luna.avif" alt="Luna the dog">
-                                <span>Luna</span>
-                            </div>
-                        </td>
-
-                        <!-- Application ID -->
-                        <td>APP-2084</td>
-
-                        <!-- Application Date -->
-                        <td>May 18, 2025</td>
-
-                        <!-- Application Status -->
-                        <td>
-                            <span class="status-badge pending">Pending</span>
-                        </td>
-
-                        <!-- View Details -->
-                        <td>
-                            <a href="application-details.html">View Details</a>
-                        </td>
-
-                    </tr>
-
-                    <!-- Second Row -->
-                    <tr>
-                        <!-- Pet Image -->
-                        <td>
-                            <div class="pet-info">
-                                <img src="images/pets/Milo.avif" alt="Milo the dog">
-                                <span>Milo</span>
-                            </div>
-                        </td>
-
-                        <!-- Application ID -->
-                        <td>APP-2085</td>
-
-                        <!-- Application Date -->
-                        <td>May 15, 2025</td>
-
-                        <!-- Application Status -->
-                        <td>
-                            <span class="status-badge approved">Approved</span>
-                        </td>
-
-                        <!-- View Details -->
-                        <td>
-                            <span class="details-unavailable">Details unavailable</span>
-                        </td>
-
-                    </tr>
-
-                    <!-- Third Row -->
-                    <tr>
-                        <!-- Pet Image -->
-                        <td>
-                            <div class="pet-info">
-                                <img src="images/pets/clover.avif" alt="clover the cat">
-                                <span>Clover</span>
-                            </div>
-                        </td>
-
-                        <!-- Application ID -->
-                        <td>APP-2086</td>
-
-                        <!-- Application Date -->
-                        <td>May 10, 2025</td>
-
-                        <!-- Application Status -->
-                        <td>
-                            <span class="status-badge rejected">Rejected</span>
-                        </td>
-
-                        <!-- View Details -->
-                        <td>
-                            <span class="details-unavailable">Details unavailable</span>
-                        </td>
-                    </tr>
-
+                <tbody id="applications-table-body">
+                    <!-- JavaScript will insert application rows here -->
                 </tbody>
 
             </table>
+
+            <p id="applications-empty-state" hidden>
+                You haven't submitted any adoption applications yet.
+            </p>
 
         </section>
 

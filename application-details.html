@@ -8,6 +8,7 @@
 
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/account.css">
+    <script src="js/application-details.js" defer></script>
 </head>
 
 <body>
@@ -34,81 +35,95 @@
     </header>
 
     <!-- Main Content-->
+
     <main class="application-details-page">
 
-        <!-- Application Summary -->
-        <section class="application-summary">
-            <p class="application-id">Application APP-2084 </p>
+        <!-- Actual details are hidden until authorization and data checks pass -->
+        <div id="application-details-content" hidden>
 
-            <h1>Your application for Luna</h1>
+            <!-- Application Summary -->
+            <section class="application-summary">
 
-            <p class="submission-date">Submitted May 18, 2025</p>
+                <p class="application-id" id="application-id"></p>
 
-            <span class="status-badge pending">Pending</span>
+                <h1 id="application-title"></h1>
 
-            <div class="status-message">
-                <h2>Your application is being reviewed</h2>
+                <p class="submission-date" id="application-date"></p>
 
-                <p>
-                    Our adoption team typically responds
-                    within 3 to 5 business days.
-                </p>
-            </div>
+                <span class="status-badge" id="application-status"></span>
+
+                <div class="status-message">
+                    <h2 id="application-status-heading"></h2>
+                    <p id="application-status-description"></p>
+                </div>
+
+            </section>
+
+
+            <!-- Applicant Information -->
+            <section class="applicant-information">
+
+                <h2>Applicant Information</h2>
+
+                <div class="applicant-details">
+
+                    <div class="detail-item">
+                        <p>Username</p>
+                        <span id="applicant-username"></span>
+                    </div>
+
+                    <div class="detail-item">
+                        <p>Email</p>
+                        <span id="applicant-email"></span>
+                    </div>
+
+                    <div class="detail-item">
+                        <p>Housing Type</p>
+                        <span id="applicant-housing"></span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Adoption Answers -->
+            <section class="adoption-answers">
+
+                <h2>Adoption Answers</h2>
+
+                <div class="answer-item">
+                    <h3>Why would you be a good fit?</h3>
+                    <p id="application-reason"></p>
+                </div>
+
+            </section>
+
+
+            <!-- Decision Update -->
+            <section class="decision-update">
+
+                <h2 id="decision-title"></h2>
+
+                <p id="decision-message"></p>
+
+            </section>
+
+        </div>
+
+
+        <!-- Error message shown when the application cannot be accessed -->
+        <section id="application-error" class="decision-update" role="alert" hidden>
+
+            <h2>Application unavailable</h2>
+
+            <p id="application-error-message"></p>
+
+            <a href="my-applications.html">Back to My Applications</a>
 
         </section>
 
-        <!-- Applicant Information -->
-        <section class="applicant-information">
-
-            <h2>Applicant Information</h2>
-
-            <div class="applicant-details">
-
-                <div class="detail-item">
-                    <p>Full Name</p>
-                    <span>Avery Morgan</span>
-                </div>
-
-                <div class="detail-item">
-                    <p>Email</p>
-                    <span>avery@example.com</span>
-                </div>
-
-                <div class="detail-item">
-                    <p>Phone</p>
-                    <span>(503) 555-0148</span>
-                </div>
-
-                <div class="detail-item">
-                    <p>Home</p>
-                    <span>Owns house with fenced yard</span>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- Adoption Answers -->
-        <section class="adoption-answers">
-
-            <h2>Adoption Answers</h2>
-
-            <div class="answer-item">
-                <h3>Why is Luna a good fit?</h3>
-                <p>We have a quiet home, a flexible schedule, and
-                    lots of nearby walking trails. We’re looking for a
-                    gentle dog to join our family.</p>
-            </div>
-        </section>
-
-        <!-- Decision Update -->
-        <section class="decision-update">
-            <h2>No decision yet</h2>
-            <p>Updates from the shelter will appear here.</p>
-        </section>
     </main>
-
-
 
 </body>
 
