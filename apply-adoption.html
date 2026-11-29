@@ -35,9 +35,7 @@
         <!-- Page heading -->
         <section class="adoption-heading">
 
-            <p class="application-label">
-                APPLICATION FOR LUNA · PH-1042
-            </p>
+            <p class="application-label" id="application-pet-label">APPLICATION FOR SELECTED PET</p>
 
             <h1>Adoption Application</h1>
 
@@ -49,7 +47,7 @@
         </section>
 
         <!-- Application form -->
-        <form class="application-form adoption-form" action="my-applications.html" method="get">
+        <form id="adoption-form" class="application-form adoption-form" action="my-applications.html" method="get">
 
             <!-- Applicant information -->
             <section class="form-section">
@@ -109,10 +107,9 @@
                             <option value="" selected disabled>
                                 Select home type
                             </option>
-                            <option value="apartment">Apartment</option>
-                            <option value="house">House</option>
-                            <option value="villa">Villa</option>
-                            <option value="other">Other</option>
+                            <option value="Apartment">Apartment</option>
+                            <option value="House with yard">House with yard</option>
+                            <option value="House without yard">House without yard</option>
                         </select>
                     </div>
 
@@ -136,11 +133,11 @@
                 <!-- Reason for adoption -->
                 <div class="form-group reason-group">
                     <label for="adoption-reason">
-                        Why would Luna be a good fit for your home?
+                        <span id="application-reason-label">Why would this pet be a good fit for your home?</span>
                         <span>*</span>
                     </label>
 
-                    <textarea id="adoption-reason" name="adoption_reason" rows="4"
+                    <textarea id="adoption-reason" name="adoption_reason" rows="4" minlength="20" maxlength="500"
                         placeholder="Share your daily routine, household, and what you're looking for in a companion."
                         required></textarea>
                 </div>
@@ -164,14 +161,17 @@
                     Submit Application
                 </button>
             </div>
+            <p id="application-feedback" role="alert" hidden></p>
 
         </form>
 
     </main>
 
     <script src="js/auth.js"></script>
-    <script>requireRole("user");</script>
+    <script src="js/storage.js"></script>
     <script src="js/navbar.js"></script>
+    <script src="js/application-service.js"></script>
+    <script src="js/apply-adoption.js"></script>
 
 </body>
 

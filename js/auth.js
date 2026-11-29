@@ -62,3 +62,17 @@ function logout() {
     sessionStorage.removeItem(CURRENT_USER_KEY);
     window.location.href = "login.html";
 }
+
+// Compatibility API for application pages that were written against an object.
+// It delegates to the team's existing session and guard functions.
+window.PawHavenAuth = Object.freeze({
+    getCurrentUser: getCurrentUser,
+    isLoggedIn: isLoggedIn,
+    requireLogin: function () {
+        return requireLogin() ? getCurrentUser() : null;
+    },
+    requireRole: function (role) {
+        return requireRole(role) ? getCurrentUser() : null;
+    },
+    logout: logout
+});

@@ -19,10 +19,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const message = document.getElementById("signup-message");
 
-    //storage keys
-    const USERS_KEY = "petAdoption_users";
-    const NEXT_ID_KEY = "petAdoption_users_nextId";
-
     function showMessage(text, type) {
         message.textContent = text;
         message.className = type;
@@ -62,17 +58,9 @@ document.addEventListener("DOMContentLoaded", function () {
     passwordInput.addEventListener("input", validatePasswordMatch);
     confirmPasswordInput.addEventListener("input", validatePasswordMatch);
 
-    //get users from Local Storage
+    // Get users through the shared storage layer.
     function getUsers() {
-        try {
-            const users = JSON.parse(
-                localStorage.getItem(USERS_KEY) || "[]"
-            );
-            return Array.isArray(users) ? users : [];
-        } catch (error) {
-            showMessage("Unable to read stored accounts.", "error");
-            return null;
-        }
+        return PetStorage.getAll("users");
     }
     form.addEventListener("submit", function (event) {
         event.preventDefault();
@@ -152,15 +140,8 @@ document.addEventListener("DOMContentLoaded", function () {
             showMessage("This email is already registered. Please use another email.", "error");
             return;
         }
-        //generate unique ID
-        const storedNextId = Number(localStorage.getItem(NEXT_ID_KEY)) || 1;
-
-        const highestId = users.reduce((max, user) => Math.max(max, Number(user.id) || 0), 0);
-        const newId = Math.max(storedNextId, highestId + 1);
-
         //create new user
         const newUser = {
-            id: newId,
             fullName: fullName,
             username: username,
             email: email,
@@ -171,9 +152,7 @@ document.addEventListener("DOMContentLoaded", function () {
         };
         //save user
         try {
-            users.push(newUser);
-            localStorage.setItem(USERS_KEY, JSON.stringify(users));
-            localStorage.setItem(NEXT_ID_KEY, String(newId + 1));
+            PetStorage.insert("users", newUser);
             alert("Account created successfully! You can now log in.");
             window.location.href = "login.html";
         } catch (error) {

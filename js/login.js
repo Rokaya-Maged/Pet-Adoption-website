@@ -5,7 +5,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const passwordInput = document.getElementById("password");
     const message = document.getElementById("login-message");
 
-    const USERS_KEY = "petAdoption_users";
     const CURRENT_USER_KEY = "petAdoption_currentUser";
 
     //redirect logged-in users
@@ -45,16 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         //read registered users
-        let users;
-        try {
-            users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
-            if (!Array.isArray(users)) {
-                users = [];
-            }
-        } catch (error) {
-            showMessage("Unable to complete login. Please try again.", "error");
-            return;
-        }
+        const users = PetStorage.getAll("users");
         //find user by username
         const currentUser = users.find(function (user) {
             return ((user.username || "").trim().toLowerCase() === username);
