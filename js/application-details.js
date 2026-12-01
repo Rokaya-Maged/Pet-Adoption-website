@@ -86,10 +86,13 @@ function renderApplicationDetails(application, pet, applicant) {
 
 
     // 2. Pet name
-    const petName = pet ? pet.name : "Unavailable";
+    const applicationTitle = document.getElementById("application-title");
 
-    document.getElementById("application-title").textContent =
-        "Your application for " + petName;
+    if (pet) {
+        applicationTitle.textContent = "Your application for " + pet.name;
+    } else {
+        applicationTitle.textContent = "Your application (pet unavailable)";
+    }
 
 
     // 3. Application date
