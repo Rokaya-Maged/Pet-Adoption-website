@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pet Details | PawHaven</title>
+
+    <link rel="icon" type="image/svg+xml" href="images/icons/paw.svg">
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/guest.css">
+    <link rel="stylesheet" href="css/admin-pet-details.css">
+</head>
+
+<body class="admin-pet-details-page">
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <!-- Shared Admin Navbar -->
+    <header class="site-header">
+        <div class="site-container site-header-inner">
+
+            <a class="brand" href="admin-dashboard.html">
+                <span class="brand-mark">
+                    <img src="images/icons/paw.svg" alt="">
+                </span>
+                <span>PawHaven</span>
+            </a>
+
+            <nav class="guest-nav" aria-label="Main navigation"></nav>
+
+        </div>
+    </header>
+
+    <!-- Pet Details -->
+    <main id="main-content" class="details-main" hidden>
+
+        <div class="content-container">
+
+            <a class="back-link" href="admin-pets.html">
+                <span aria-hidden="true">←</span>
+                Back to manage pets
+            </a>
+
+            <section
+                id="pet-detail-status"
+                class="admin-pet-detail-status"
+                role="status"
+                hidden>
+            </section>
+
+            <section
+                id="admin-pet-profile"
+                class="pet-profile admin-pet-profile"
+                aria-label="Selected pet details">
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/admin-pet-details.js"></script>
+
+</body>
+</html>

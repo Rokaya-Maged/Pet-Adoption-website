@@ -25,13 +25,13 @@
         </div>
     </header>
 
-    <main class="dashboard">
+    <main class="dashboard" hidden>
 
-        <span class="dashboard-date">October 30, 2026</span>
+        <span class="dashboard-date" id="dashboard-date"></span>
         <!-- Dashboard Header -->
         <header class="dashboard-header">
             <div>
-                <h1>Good Morning, Admin</h1>
+                <h1>Welcome, Shelter Admin</h1>
                 <p>Here's what's happening at PawHaven today.</p>
             </div>
 
@@ -48,7 +48,7 @@
                 <div class="stat-card-icon">
                     <img id="paw-icon" src="images/icons/paw-green.svg" alt="Total pets">
                 </div>
-                <h2>18</h2>
+                <h2 id="available-pets-count">0</h2>
                 <p>Available Pets</p>
             </div>
 
@@ -56,24 +56,24 @@
                 <div class="stat-card-icon">
                     <img id="heart-icon" src="images/icons/heart-red.svg" alt="Pending adoptions">
                 </div>
-                <h2>7</h2>
-                <p>Pending Adoptions</p>
+                <h2 id="pending-applications-count">0</h2>
+                <p>Pending Applications</p>
             </div>
 
             <div class="stat-card">
                 <div class="stat-card-icon">
                     <img id="check-icon" src="images/icons/check-green.svg" alt="Adoptions">
                 </div>
-                <h2>12</h2>
-                <p>Adoptions this month</p>
+                <h2 id="adopted-pets-count">0</h2>
+                <p>Adopted Pets</p>
             </div>
 
             <div class="stat-card">
                 <div class="stat-card-icon">
                     <img id="check-icon" src="images/icons/check-green.svg" alt="Meetings">
                 </div>
-                <h2>4</h2>
-                <p>Meetings today</p>
+                <h2 id="total-pets-count">0</h2>
+                <p>Total Pets</p>
             </div>
 
         </section>
@@ -91,35 +91,7 @@
                     </a>
                 </div>
 
-                <div class="applications-list">
-
-                    <div class="application-item">
-                        <div class="applicant-avatar">L</div>
-
-                        <div class="application-info">
-                            <h5>Luna</h5>
-                            <p>APP-2084 · May 18, 2025</p>
-                        </div>
-
-                        <span class="application-status pending">
-                            Pending
-                        </span>
-                    </div>
-
-                    <div class="application-item">
-                        <div class="applicant-avatar">M</div>
-
-                        <div class="application-info">
-                            <h5>Milo</h5>
-                            <p>APP-2011 · Apr 29, 2025</p>
-                        </div>
-
-                        <span class="application-status approved">
-                            Approved
-                        </span>
-                    </div>
-
-                </div>
+                <div class="applications-list" id="pending-applications-list"></div>
             </section>
 
             <!-- Quick Actions -->
@@ -139,20 +111,20 @@
 
                 <div class="action-item">
                     <img id="paw-icon" src="images/icons/paw-green.svg" alt="">
-                    <a href="edit-pet.html" class="add-pet-link">
+                    <a href="admin-pets.html" class="add-pet-link">
                         Update pet records
                     </a>
-                    <a href="edit-pet.html">
+                    <a href="admin-pets.html">
                         <img id="arrow-icon" src="images/icons/right-arrow-green.svg" alt="Go to Update Pet Records">
                     </a>
                 </div>
 
                 <div class="action-item">
                     <img id="heart-icon-green" src="images/icons/heart-green.svg" alt="">
-                    <a href="review-application.html" class="add-pet-link">
+                    <a href="manage-applications.html" class="add-pet-link">
                         Review applications
                     </a>
-                    <a href="review-application.html">
+                    <a href="manage-applications.html">
                         <img id="arrow-icon" src="images/icons/right-arrow-green.svg" alt="Go to Review Applications">
                     </a>
                 </div>
@@ -163,9 +135,10 @@
 
     </main>
 
+    <script src="js/storage.js"></script>
     <script src="js/auth.js"></script>
-    <script>requireRole("shelterAdmin");</script>
     <script src="js/navbar.js"></script>
+    <script src="js/admin-dashboard.js"></script>
 
 </body>
 

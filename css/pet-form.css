@@ -259,3 +259,4 @@
     font-size: 14px;
     font-weight: var(--font-regular);
 }
+.pet-form-page [hidden] { display: none !important; }

@@ -1,0 +1,441 @@
+/* ==========================================
+   PAWHAVEN - COMPLETE ADMIN DARK THEME
+   Covers all administrator pages
+   ========================================== */
+
+/* Admin page backgrounds */
+
+body.dashboard-page,
+body.admin-pets-page,
+body.admin-page,
+body.add-pet-page,
+body.edit-pet-page,
+body.admin-pet-details-page,
+body.manage-applications-page,
+body.review-application-page {
+    background: var(--admin-bg);
+    color: var(--admin-text);
+    color-scheme: dark;
+    min-height: 100vh;
+}
+
+/* Shared header */
+
+body.dashboard-page .site-header,
+body.admin-pets-page .site-header,
+body.admin-page .site-header,
+body.add-pet-page .site-header,
+body.edit-pet-page .site-header,
+body.admin-pet-details-page .site-header,
+body.manage-applications-page .site-header,
+body.review-application-page .site-header {
+    background: var(--admin-nav);
+    border-bottom: 1px solid var(--admin-border);
+}
+
+body.dashboard-page .brand,
+body.admin-pets-page .brand,
+body.admin-page .brand,
+body.add-pet-page .brand,
+body.edit-pet-page .brand,
+body.admin-pet-details-page .brand,
+body.manage-applications-page .brand,
+body.review-application-page .brand {
+    color: var(--admin-cream);
+}
+
+body.dashboard-page .guest-nav a,
+body.admin-pets-page .guest-nav a,
+body.admin-page .guest-nav a,
+body.add-pet-page .guest-nav a,
+body.edit-pet-page .guest-nav a,
+body.admin-pet-details-page .guest-nav a,
+body.manage-applications-page .guest-nav a,
+body.review-application-page .guest-nav a {
+    color: var(--admin-muted);
+}
+
+body.dashboard-page .guest-nav a:hover,
+body.admin-pets-page .guest-nav a:hover,
+body.admin-page .guest-nav a:hover,
+body.add-pet-page .guest-nav a:hover,
+body.edit-pet-page .guest-nav a:hover,
+body.admin-pet-details-page .guest-nav a:hover,
+body.manage-applications-page .guest-nav a:hover,
+body.review-application-page .guest-nav a:hover {
+    color: var(--admin-sage);
+}
+
+/* Shared headings */
+
+.dashboard-page h1,
+.dashboard-page h2,
+.dashboard-page h3,
+.admin-pets-page h1,
+.admin-pets-page h2,
+.admin-page h1,
+.admin-page h2,
+.add-pet-page h1,
+.edit-pet-page h1,
+.admin-pet-details-page h1,
+.admin-pet-details-page h2,
+.manage-applications-page h1,
+.manage-applications-page h2,
+.review-application-page h1,
+.review-application-page h2 {
+    color: var(--admin-cream);
+}
+
+.dashboard-page p,
+.admin-pets-page p,
+.admin-page p,
+.add-pet-page p,
+.edit-pet-page p,
+.admin-pet-details-page p,
+.manage-applications-page p,
+.review-application-page p {
+    color: var(--admin-muted);
+}
+
+/* ==========================================
+   DASHBOARD
+   ========================================== */
+
+.dashboard-page .dashboard {
+    color: var(--admin-text);
+}
+
+.dashboard-page .stat-card,
+.dashboard-page .left-app,
+.dashboard-page .right-actions {
+    background: var(--admin-card);
+    border: 1px solid var(--admin-border);
+    color: var(--admin-text);
+}
+
+.dashboard-page .stat-card h2 {
+    color: var(--admin-sage);
+}
+
+.dashboard-page .stat-card-icon {
+    background: var(--admin-nav);
+}
+
+.dashboard-page .applications,
+.dashboard-page .applications-list {
+    background: transparent;
+}
+
+.dashboard-page .application-item,
+.dashboard-page .action-item {
+    border-color: var(--admin-border);
+}
+
+.dashboard-page .application-info h5,
+.dashboard-page .action-item a {
+    color: var(--admin-cream);
+}
+
+.dashboard-page .add-pet-btn {
+    background: var(--admin-sage);
+    color: var(--admin-nav);
+}
+
+/* ==========================================
+   ADMIN PET LIST
+   ========================================== */
+
+.admin-pets-page .pets-filters,
+.admin-pets-page .pets-table-card {
+    background: var(--admin-card);
+    border: 1px solid var(--admin-border);
+}
+
+.admin-pets-page .pets-search,
+.admin-pets-page .status-filter {
+    background: var(--admin-input);
+    border-color: var(--admin-border);
+}
+
+.admin-pets-page input,
+.admin-pets-page select {
+    background: var(--admin-input);
+    color: var(--admin-cream);
+    border-color: var(--admin-border);
+}
+
+.admin-pets-page input::placeholder {
+    color: var(--admin-muted);
+}
+
+.admin-pets-page .pets-table {
+    background: var(--admin-card);
+    color: var(--admin-text);
+}
+
+.admin-pets-page .pets-table th {
+    background: var(--admin-nav);
+    color: var(--admin-sage);
+    border-color: var(--admin-border);
+}
+
+.admin-pets-page .pets-table td {
+    color: var(--admin-muted);
+    border-color: var(--admin-border);
+}
+
+.admin-pets-page .pets-table tbody tr:hover {
+    background: var(--admin-card-hover);
+}
+
+.admin-pets-page .pet-table-profile span,
+.admin-pets-page .pet-details span {
+    color: var(--admin-cream);
+}
+
+.admin-pets-page .pet-actions a {
+    color: var(--admin-sage);
+}
+
+.admin-pets-page .pets-table-footer {
+    color: var(--admin-muted);
+    border-color: var(--admin-border);
+}
+
+/* ==========================================
+   ADD / EDIT PET FORMS
+   ========================================== */
+
+.add-pet-page .pet-form-page,
+.edit-pet-page .pet-form-page {
+    background: var(--admin-bg);
+    color: var(--admin-text);
+}
+
+.add-pet-page .pet-form-card,
+.edit-pet-page .pet-form-card {
+    background: var(--admin-card);
+    border: 1px solid var(--admin-border);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+}
+
+.add-pet-page .pet-form-section,
+.edit-pet-page .pet-form-section {
+    border-color: var(--admin-border);
+}
+
+.add-pet-page .pet-form-title h1,
+.edit-pet-page .pet-form-title h1,
+.add-pet-page .pet-form-section h2,
+.edit-pet-page .pet-form-section h2 {
+    color: var(--admin-cream);
+}
+
+.add-pet-page .pet-form-title p,
+.edit-pet-page .pet-form-title p,
+.add-pet-page .pet-form-section p,
+.edit-pet-page .pet-form-section p,
+.add-pet-page .pet-form-eyebrow,
+.edit-pet-page .pet-form-eyebrow,
+.add-pet-page .pet-form-back,
+.edit-pet-page .pet-form-back {
+    color: var(--admin-muted);
+}
+
+.add-pet-page .pet-field > span,
+.edit-pet-page .pet-field > span {
+    color: var(--admin-cream);
+}
+
+.add-pet-page .pet-field input,
+.add-pet-page .pet-field select,
+.add-pet-page .pet-field textarea,
+.edit-pet-page .pet-field input,
+.edit-pet-page .pet-field select,
+.edit-pet-page .pet-field textarea {
+    background: var(--admin-input);
+    color: var(--admin-cream);
+    border: 1px solid var(--admin-border);
+}
+
+.add-pet-page .pet-field input::placeholder,
+.add-pet-page .pet-field textarea::placeholder,
+.edit-pet-page .pet-field input::placeholder,
+.edit-pet-page .pet-field textarea::placeholder {
+    color: var(--admin-muted);
+}
+
+.add-pet-page .pet-field input:focus,
+.add-pet-page .pet-field select:focus,
+.add-pet-page .pet-field textarea:focus,
+.edit-pet-page .pet-field input:focus,
+.edit-pet-page .pet-field select:focus,
+.edit-pet-page .pet-field textarea:focus {
+    outline: none;
+    border-color: var(--admin-sage);
+    box-shadow: 0 0 0 3px rgba(168, 195, 160, 0.16);
+}
+
+.add-pet-page .pet-field input[readonly],
+.edit-pet-page .pet-field input[readonly] {
+    background: var(--admin-nav);
+    color: var(--admin-muted);
+}
+
+.add-pet-page .pet-photo-upload,
+.edit-pet-page .pet-photo-upload {
+    background: var(--admin-input);
+    border: 1px dashed var(--admin-sage);
+    color: var(--admin-cream);
+}
+
+.add-pet-page .pet-photo-upload span,
+.edit-pet-page .pet-photo-upload span {
+    color: var(--admin-muted);
+}
+
+.add-pet-page .pet-form-button.primary,
+.edit-pet-page .pet-form-button.primary {
+    background: var(--admin-sage);
+    color: var(--admin-nav);
+    border-color: var(--admin-sage);
+}
+
+.add-pet-page .pet-form-button.primary:hover,
+.edit-pet-page .pet-form-button.primary:hover {
+    background: var(--admin-sage-hover);
+}
+
+.add-pet-page .pet-form-button.secondary,
+.edit-pet-page .pet-form-button.secondary {
+    background: transparent;
+    color: var(--admin-cream);
+    border: 1px solid var(--admin-border);
+}
+
+/* ==========================================
+   ADMIN PET DETAILS
+   ========================================== */
+
+.admin-pet-details-page .details-main {
+    background: var(--admin-bg);
+}
+
+.admin-pet-details-page .back-link {
+    color: var(--admin-sage);
+}
+
+.admin-pet-details-page .pet-profile {
+    color: var(--admin-text);
+}
+
+.admin-pet-details-page .profile-content {
+    background: transparent;
+}
+
+.admin-pet-details-page .profile-facts,
+.admin-pet-details-page .profile-facts .fact-row {
+    border-color: var(--admin-border);
+}
+
+.admin-pet-details-page .profile-facts dt {
+    color: var(--admin-muted);
+}
+
+.admin-pet-details-page .profile-facts dd {
+    color: var(--admin-cream);
+}
+
+.admin-pet-details-page .profile-about {
+    background: var(--admin-card);
+    border: 1px solid var(--admin-border);
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.admin-pet-details-page .profile-about h2 {
+    color: var(--admin-sage);
+}
+
+.admin-pet-details-page .profile-about p {
+    color: var(--admin-muted);
+}
+
+.admin-pet-details-page .admin-pet-detail-status {
+    background: var(--admin-card);
+    border-color: var(--admin-border);
+    color: var(--admin-cream);
+}
+
+/* ==========================================
+   BUTTONS AND INTERACTION
+   ========================================== */
+
+.dashboard-page button,
+.admin-pets-page button,
+.add-pet-page button,
+.edit-pet-page button {
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.admin-pets-page .add-pet-button,
+.admin-pets-page .filter-button {
+    background: var(--admin-sage);
+    color: var(--admin-nav);
+    border-color: var(--admin-sage);
+}
+
+.admin-pets-page .delete-action {
+    color: var(--admin-danger-text);
+}
+
+.admin-pets-page .delete-action:hover {
+    background: var(--admin-danger-bg);
+}
+
+/* ==========================================
+   FOOTERS
+   ========================================== */
+
+.admin-page footer,
+.add-pet-page footer,
+.edit-pet-page footer,
+.admin-pet-details-page footer,
+.dashboard-page footer,
+.admin-pets-page footer {
+    background: var(--admin-nav);
+    color: var(--admin-muted);
+    border-top: 1px solid var(--admin-border);
+}
+
+/* ==========================================
+   SCROLLBARS AND ACCESSIBILITY
+   ========================================== */
+
+.dashboard-page *,
+.admin-pets-page *,
+.admin-page *,
+.add-pet-page *,
+.edit-pet-page *,
+.admin-pet-details-page *,
+.manage-applications-page *,
+.review-application-page * {
+    scrollbar-color: var(--admin-sage) var(--admin-nav);
+}
+
+.dashboard-page :focus-visible,
+.admin-pets-page :focus-visible,
+.admin-page :focus-visible,
+.add-pet-page :focus-visible,
+.edit-pet-page :focus-visible,
+.admin-pet-details-page :focus-visible {
+    outline: 2px solid var(--admin-sage);
+    outline-offset: 3px;
+}
+
+.admin-page hr,
+.add-pet-page hr,
+.edit-pet-page hr,
+.admin-pet-details-page hr {
+    border-color: var(--admin-border);
+}

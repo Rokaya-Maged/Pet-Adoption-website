@@ -24,7 +24,7 @@
             <nav class="guest-nav" aria-label="Main navigation"></nav>
         </div>
     </header>
-    <main class="pet-form-page">
+    <main class="pet-form-page" hidden>
         <div class="pet-form-main">
 
             <a class="pet-form-back" href="admin-dashboard.html">
@@ -37,98 +37,55 @@
                 <p>Create a complete profile to help the right family connect.</p>
             </header>
 
-            <form class="pet-form-card" action="#" method="post" enctype="multipart/form-data">
-
-                <section class="pet-form-section">
-                    <h2>Pet photos</h2>
-                    <p>Add clear photos to help potential adopters get to know this pet.</p>
-
-                    <input class="pet-file-input" type="file" id="pet-photos" name="petPhotos"
-                        accept="image/png,image/jpeg" multiple>
-
-                    <label class="pet-photo-upload" for="pet-photos">
-                        <span class="pet-upload-symbol">+</span>
-                        <strong>Add pet photos</strong>
-                        <span>Choose JPG or PNG files · Up to 10 MB each</span>
-                    </label>
-                </section>
-
+            <form class="pet-form-card" id="pet-form" novalidate>
                 <section class="pet-form-section">
                     <h2>Basic information</h2>
-                    <p>Keep the pet’s details accurate and up to date.</p>
-
+                    <p>Fill in the pet details. The shelter is assigned automatically from your account.</p>
                     <div class="pet-form-grid">
-
-                        <label class="pet-field">
-                            <span>Pet name <b>*</b></span>
-                            <input type="text" name="petName" placeholder="e.g. Luna" required>
+                        <label class="pet-field"><span>Pet name <b>*</b></span>
+                            <input type="text" name="petName" minlength="2" maxlength="40" required placeholder="e.g. Luna">
                         </label>
-
-                        <label class="pet-field">
-                            <span>Pet ID</span>
-                            <input type="text" name="petId" value="Auto-generated when saved" readonly>
+                        <label class="pet-field"><span>Pet ID</span>
+                            <input type="text" name="petId" value="Generated automatically" readonly>
                         </label>
-
-                        <label class="pet-field">
-                            <span>Species <b>*</b></span>
+                        <label class="pet-field"><span>Species <b>*</b></span>
                             <select name="species" required>
-                                <option value="" disabled selected>Select species</option>
-                                <option value="dog">Dog</option>
-                                <option value="cat">Cat</option>
-                                <option value="rabbit">Rabbit</option>
-                                <option value="other">Other</option>
+                                <option value="">Select species</option><option>Dog</option><option>Cat</option><option>Rabbit</option><option>Bird</option><option>Other</option>
                             </select>
                         </label>
-
-                        <label class="pet-field">
-                            <span>Breed <b>*</b></span>
-                            <input type="text" name="breed" placeholder="e.g. Shepherd mix" required>
+                        <label class="pet-field"><span>Breed <b>*</b></span>
+                            <input type="text" name="breed" minlength="2" maxlength="40" pattern="[A-Za-z\s-]+" title="Letters, spaces and hyphens only." required placeholder="e.g. Golden Retriever">
                         </label>
-
-                        <label class="pet-field">
-                            <span>Age <b>*</b></span>
-                            <input type="number" name="age" min="0" max="100" placeholder="Age in years" required>
+                        <label class="pet-field"><span>Age (years) <b>*</b></span>
+                            <input type="number" name="age" min="0" max="40" step="0.5" required placeholder="Age in years">
                         </label>
-
-                        <label class="pet-field">
-                            <span>Status <b>*</b></span>
-                            <select name="status" required>
-                                <option value="" disabled selected>Select status</option>
-                                <option value="available">Available</option>
-                                <option value="pending">Pending</option>
-                                <option value="adopted">Adopted</option>
-                            </select>
+                        <label class="pet-field"><span>Shelter name <b>*</b></span>
+                            <input type="text" name="shelterName" readonly required>
                         </label>
-
+                        <label class="pet-field"><span>Photo URL (optional)</span>
+                            <input type="url" name="imageUrl" placeholder="https://example.com/pet-photo.jpg">
+                        </label>
                     </div>
                 </section>
-
                 <section class="pet-form-section">
                     <h2>About this pet</h2>
-                    <p>Share their personality, favorite activities, and ideal home.</p>
-
-                    <label class="pet-field">
-                        <span>Description <b>*</b></span>
-                        <textarea name="description" rows="6" required
-                            placeholder="Describe their personality, favorite things, and ideal home."></textarea>
+                    <p>Describe the pet's personality, favorite activities, and ideal home.</p>
+                    <label class="pet-field"><span>Description <b>*</b></span>
+                        <textarea name="description" rows="6" minlength="20" maxlength="500" required placeholder="At least 20 characters, up to 500."></textarea>
                     </label>
                 </section>
-
                 <div class="pet-form-actions">
-                    <a class="pet-form-button secondary" href="manage-pets.html">Cancel</a>
-
-                    <button class="pet-form-button primary" type="submit">
-                        Publish pet profile <span aria-hidden="true">→</span>
-                    </button>
+                    <a class="pet-form-button secondary" href="admin-pets.html">Cancel</a>
+                    <button class="pet-form-button primary" type="submit">Publish pet profile <span aria-hidden="true">→</span></button>
                 </div>
-
             </form>
         </div>
     </main>
 
+    <script src="js/storage.js"></script>
     <script src="js/auth.js"></script>
-    <script>requireRole("shelterAdmin");</script>
     <script src="js/navbar.js"></script>
+    <script src="js/add-pet.js"></script>
 
 </body>
 
